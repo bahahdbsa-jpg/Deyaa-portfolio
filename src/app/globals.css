@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-blue: #093c5d;
+  --deep-teal: #3b7597;
+  --cyan: #6fd1d7;
+  --mint: #5df8d8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy-blue);
+  color: white;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md;
+  }
+
+  .glow-border {
+    box-shadow:
+      0 0 0 1px rgba(111, 209, 215, 0.1),
+      0 4px 24px rgba(9, 60, 93, 0.4);
+  }
+
+  .glow-border-hover {
+    @apply transition-all duration-500;
+    box-shadow:
+      0 0 0 1px rgba(111, 209, 215, 0.1),
+      0 4px 24px rgba(9, 60, 93, 0.4);
+  }
+
+  .glow-border-hover:hover {
+    box-shadow:
+      0 0 0 1px rgba(93, 248, 216, 0.3),
+      0 8px 32px rgba(111, 209, 215, 0.15),
+      0 0 40px rgba(93, 248, 216, 0.1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #093c5d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b7597;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6fd1d7;
+}
+
+/* Selection */
+::selection {
+  background: rgba(93, 248, 216, 0.3);
+  color: white;
+}
